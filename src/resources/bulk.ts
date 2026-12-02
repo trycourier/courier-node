@@ -93,7 +93,7 @@ export class Bulk extends APIResource {
 
   /**
    * Starts processing a bulk job, sending to every user ingested into it. Returns
-   * 204 immediately; the job runs asynchronously, so poll the job to watch its
+   * 202 Accepted at once. The job runs asynchronously, so poll the job to watch its
    * status and counts.
    *
    * @example
@@ -234,6 +234,13 @@ export interface BulkListUsersResponse {
 
 export namespace BulkListUsersResponse {
   export interface Item extends BulkAPI.InboundBulkMessageUser {
+    /**
+     * Whether this user's message was handed to the send pipeline, not whether it was
+     * delivered. PENDING: not processed yet. ENQUEUED: the message was created, and
+     * this is final for the bulk record, so read delivery status from
+     * `GET /messages/{message_id}` with the user's `messageId`. ERROR: the message
+     * couldn't be created.
+     */
     status: 'PENDING' | 'ENQUEUED' | 'ERROR';
 
     messageId?: string | null;

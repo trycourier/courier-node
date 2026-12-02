@@ -98,7 +98,7 @@ describe('resource templates', () => {
 
   // Mock server tests are disabled
   test.skip('retrieve: required and optional params', async () => {
-    const response = await client.journeys.templates.retrieve('x', { templateId: 'x' });
+    const response = await client.journeys.templates.retrieve('x', { templateId: 'x', version: 'version' });
   });
 
   // Mock server tests are disabled

@@ -77,7 +77,8 @@ export class Templates extends APIResource {
 
   /**
    * Returns a journey's own notification template with its name, brand, subscription
-   * topic, and content. Defaults to the published version.
+   * topic, and content. Defaults to the published version. Pass `version: draft` for
+   * a template that was never published.
    *
    * @example
    * ```ts
@@ -92,8 +93,8 @@ export class Templates extends APIResource {
     params: TemplateRetrieveParams,
     options?: RequestOptions,
   ): APIPromise<JourneysAPI.JourneyTemplateGetResponse> {
-    const { templateId } = params;
-    return this._client.get(path`/journeys/${templateId}/templates/${notificationID}`, options);
+    const { templateId, ...query } = params;
+    return this._client.get(path`/journeys/${templateId}/templates/${notificationID}`, { query, ...options });
   }
 
   /**
@@ -384,9 +385,16 @@ export namespace TemplateCreateParams {
 
 export interface TemplateRetrieveParams {
   /**
-   * Journey id
+   * Path param: Journey id
    */
   templateId: string;
+
+  /**
+   * Query param: Version to retrieve. One of "draft", "published", or a version
+   * string like "v001". Defaults to "published", so a template that was never
+   * published needs "draft".
+   */
+  version?: string;
 }
 
 export interface TemplateListParams {
