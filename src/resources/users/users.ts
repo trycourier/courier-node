@@ -29,6 +29,7 @@ import {
 } from './tenants';
 import * as TokensAPI from './tokens';
 import {
+  TokenAddMultipleParams,
   TokenAddSingleParams,
   TokenDeleteParams,
   TokenListResponse,
@@ -84,6 +85,7 @@ export declare namespace Users {
     type TokenRetrieveParams as TokenRetrieveParams,
     type TokenUpdateParams as TokenUpdateParams,
     type TokenDeleteParams as TokenDeleteParams,
+    type TokenAddMultipleParams as TokenAddMultipleParams,
     type TokenAddSingleParams as TokenAddSingleParams,
   };
 }

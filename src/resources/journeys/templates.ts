@@ -501,11 +501,51 @@ export interface TemplatePutLocaleParams {
 }
 
 export namespace TemplatePutLocaleParams {
+  /**
+   * One element's translated fields. Send the element's `id` and only the fields its
+   * type localizes, never `type` or other structural fields, which the default
+   * content already sets. A text element localizes `content` and `elements`. An
+   * action localizes `content` and `href`. An image localizes `href` and `src`. A
+   * meta element localizes `title`. A channel localizes `elements` and `raw`. Quote
+   * and html elements localize `content`. Columns, column and list elements localize
+   * `elements`. A list item localizes `content` and `elements`. Group, divider,
+   * jsonnet, partial and comment elements can't be localized.
+   */
   export interface Element {
     /**
      * Target element ID.
      */
     id: string;
+
+    /**
+     * Localized text.
+     */
+    content?: string;
+
+    /**
+     * Localized child elements.
+     */
+    elements?: Array<{ [key: string]: unknown }>;
+
+    /**
+     * Localized link.
+     */
+    href?: string;
+
+    /**
+     * Localized raw channel content.
+     */
+    raw?: { [key: string]: unknown };
+
+    /**
+     * Localized image source.
+     */
+    src?: string;
+
+    /**
+     * Localized title, for a meta element.
+     */
+    title?: string;
 
     [k: string]: unknown;
   }

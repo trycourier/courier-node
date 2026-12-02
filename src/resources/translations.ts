@@ -24,7 +24,10 @@ export class Translations extends APIResource {
    */
   retrieve(locale: string, params: TranslationRetrieveParams, options?: RequestOptions): APIPromise<string> {
     const { domain } = params;
-    return this._client.get(path`/translations/${domain}/${locale}`, options);
+    return this._client.get(path`/translations/${domain}/${locale}`, {
+      ...options,
+      headers: buildHeaders([{ Accept: 'text/plain' }, options?.headers]),
+    });
   }
 
   /**
@@ -44,7 +47,7 @@ export class Translations extends APIResource {
     return this._client.put(path`/translations/${domain}/${locale}`, {
       body: body,
       ...options,
-      headers: buildHeaders([{ Accept: '*/*' }, options?.headers]),
+      headers: buildHeaders([{ 'Content-Type': 'text/plain', Accept: '*/*' }, options?.headers]),
     });
   }
 }

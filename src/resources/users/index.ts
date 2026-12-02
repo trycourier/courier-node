@@ -32,6 +32,7 @@ export {
   type TokenRetrieveParams,
   type TokenUpdateParams,
   type TokenDeleteParams,
+  type TokenAddMultipleParams,
   type TokenAddSingleParams,
 } from './tokens';
 export { Users } from './users';
