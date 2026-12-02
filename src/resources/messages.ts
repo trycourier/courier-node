@@ -311,8 +311,7 @@ export interface MessageListParams {
   provider?: Array<string | null>;
 
   /**
-   * A unique identifier representing the recipient associated with the requested
-   * profile.
+   * The recipient's user id or email address. Matches either.
    */
   recipient?: string | null;
 
