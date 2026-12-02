@@ -90,16 +90,22 @@ export class Tokens extends APIResource {
   }
 
   /**
-   * Registers several device tokens for a user in one call, overwriting any stored
-   * token with a matching value.
+   * Replaces a user's device tokens with the list you send. Every stored token that
+   * isn't in the list is deleted. To add or update one token and keep the rest, use
+   * `PUT /users/{user_id}/tokens/{token}`.
    *
    * @example
    * ```ts
-   * await client.users.tokens.addMultiple('user_id');
+   * await client.users.tokens.addMultiple('user_id', {
+   *   tokens: [
+   *     { token: 'token', provider_key: 'firebase-fcm' },
+   *   ],
+   * });
    * ```
    */
-  addMultiple(userID: string, options?: RequestOptions): APIPromise<void> {
+  addMultiple(userID: string, body: TokenAddMultipleParams, options?: RequestOptions): APIPromise<void> {
     return this._client.put(path`/users/${userID}/tokens`, {
+      body,
       ...options,
       headers: buildHeaders([{ Accept: '*/*' }, options?.headers]),
     });
@@ -287,6 +293,13 @@ export interface TokenDeleteParams {
   user_id: string;
 }
 
+export interface TokenAddMultipleParams {
+  /**
+   * Every device token the user should have after this call.
+   */
+  tokens: Array<UserToken>;
+}
+
 export interface TokenAddSingleParams {
   /**
    * Path param: The user's ID. This can be any uniquely identifiable string.
@@ -394,6 +407,7 @@ export declare namespace Tokens {
     type TokenRetrieveParams as TokenRetrieveParams,
     type TokenUpdateParams as TokenUpdateParams,
     type TokenDeleteParams as TokenDeleteParams,
+    type TokenAddMultipleParams as TokenAddMultipleParams,
     type TokenAddSingleParams as TokenAddSingleParams,
   };
 }

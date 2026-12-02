@@ -349,7 +349,26 @@ describe('resource notifications', () => {
   test.skip('putLocale: required and optional params', async () => {
     const response = await client.notifications.putLocale('localeId', {
       id: 'id',
-      elements: [{ id: 'elem_1' }, { id: 'elem_2' }],
+      elements: [
+        {
+          id: 'elem_1',
+          content: 'Hola {{data.name}}.',
+          elements: [{ foo: 'bar' }],
+          href: 'href',
+          raw: { foo: 'bar' },
+          src: 'src',
+          title: 'title',
+        },
+        {
+          id: 'elem_2',
+          content: 'content',
+          elements: [{ foo: 'bar' }],
+          href: 'href',
+          raw: { foo: 'bar' },
+          src: 'src',
+          title: 'Bienvenido!',
+        },
+      ],
       state: 'DRAFT',
     });
   });

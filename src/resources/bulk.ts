@@ -38,13 +38,12 @@ export class Bulk extends APIResource {
   }
 
   /**
-   * Creates a new bulk job for sending messages to multiple recipients.
-   *
-   * **Required**: `message.event` (event ID or notification ID)
-   *
-   * **Optional (V2 format)**: `message.template` (notification ID) or
-   * `message.content` (Elemental content) can be provided to override the
-   * notification associated with the event.
+   * Creates a bulk job that sends one message to many users.
+   * `{"message": {"event": "..."}}` sends the template an event maps to, to each
+   * user's `recipient`. To send a send-style message to each user's `to` instead,
+   * add `message.message` with a `template` or `content`: the job then ignores
+   * `message.event`, which is still required. Add users with `POST /bulk/{job_id}`,
+   * then start the job with `POST /bulk/{job_id}/run`.
    *
    * @example
    * ```ts
@@ -111,25 +110,23 @@ export class Bulk extends APIResource {
 }
 
 /**
- * Bulk message definition. Supports two formats:
- *
- * - V1 format: Requires `event` field (event ID or notification ID)
- * - V2 format: Optionally use `template` (notification ID) or `content` (Elemental
- *   content) in addition to `event`
+ * The message every user in the job gets. By default the job sends the template
+ * that `event` maps to, to each user's `recipient`. Set `message` instead to send
+ * a send-style message (a `template` or `content`) to each user's `to`. `event` is
+ * still required then, but ignored.
  */
 export interface InboundBulkMessage {
   /**
-   * Event ID or Notification ID (required). Can be either a Notification ID (e.g.,
-   * "FRH3QXM9E34W4RKP7MRC8NZ1T8V8") or a custom Event ID (e.g., "welcome-email")
-   * mapped to a notification.
+   * An event ID mapped to a template (for example `welcome-email`), or a template
+   * ID. Ignored when `message` is set.
    */
   event: string;
 
   brand?: string | null;
 
   /**
-   * Elemental content (optional, for V2 format). When provided, this will be used
-   * instead of the notification associated with the `event` field.
+   * @deprecated Ignored. To send Elemental content, put it in `message.content`
+   * instead of setting `event`.
    */
   content?: Shared.ElementalContentSugar | Shared.ElementalContent | null;
 
@@ -137,13 +134,64 @@ export interface InboundBulkMessage {
 
   locale?: { [key: string]: { [key: string]: unknown } } | null;
 
+  /**
+   * A send-style message to send to each user's `to`. When set, the job sends this
+   * and ignores `event`.
+   */
+  message?: InboundBulkMessage.Message;
+
   override?: { [key: string]: unknown } | null;
 
   /**
-   * Notification ID or template ID (optional, for V2 format). When provided, this
-   * will be used instead of the notification associated with the `event` field.
+   * @deprecated Ignored. To send a template, put it in `message.template` instead of
+   * setting `event`.
    */
   template?: string | null;
+}
+
+export namespace InboundBulkMessage {
+  /**
+   * A send-style message to send to each user's `to`. When set, the job sends this
+   * and ignores `event`.
+   */
+  export interface Message {
+    brand_id?: string;
+
+    channels?: Shared.MessageChannels;
+
+    /**
+     * Elemental content to send instead of a template.
+     */
+    content?: Shared.ElementalContentSugar | Shared.ElementalContent;
+
+    /**
+     * Data for every user, merged with each user's own `data`.
+     */
+    data?: { [key: string]: unknown };
+
+    metadata?: Message.Metadata;
+
+    providers?: Shared.MessageProviders;
+
+    routing?: Shared.MessageRouting;
+
+    /**
+     * Template ID or alias to send.
+     */
+    template?: string;
+  }
+
+  export namespace Message {
+    export interface Metadata {
+      event?: string | null;
+
+      tags?: Array<string> | null;
+
+      trace_id?: string | null;
+
+      utm?: Shared.Utm | null;
+    }
+  }
 }
 
 export interface InboundBulkMessageUser {
@@ -162,14 +210,14 @@ export interface InboundBulkMessageUser {
   profile?: { [key: string]: unknown } | null;
 
   /**
-   * User ID (legacy field, use profile or to.user_id instead)
+   * The user's ID. With `message.event`, this is who the message goes to. With
+   * `message.message`, the message goes to `to`.
    */
   recipient?: string | null;
 
   /**
-   * Optional recipient information. Note: For email provider routing, use
-   * `profile.email` instead of `to.email`. The `to` field is primarily used for
-   * recipient identification and data merging.
+   * Who the message goes to with `message.message`. For email routing, put the
+   * address in `profile.email`, not `to.email`.
    */
   to?: Shared.UserRecipient | null;
 }
@@ -199,11 +247,10 @@ export interface BulkRetrieveJobResponse {
 export namespace BulkRetrieveJobResponse {
   export interface Job {
     /**
-     * Bulk message definition. Supports two formats:
-     *
-     * - V1 format: Requires `event` field (event ID or notification ID)
-     * - V2 format: Optionally use `template` (notification ID) or `content` (Elemental
-     *   content) in addition to `event`
+     * The message every user in the job gets. By default the job sends the template
+     * that `event` maps to, to each user's `recipient`. Set `message` instead to send
+     * a send-style message (a `template` or `content`) to each user's `to`. `event` is
+     * still required then, but ignored.
      */
     definition: BulkAPI.InboundBulkMessage;
 
@@ -223,11 +270,10 @@ export interface BulkAddUsersParams {
 
 export interface BulkCreateJobParams {
   /**
-   * Bulk message definition. Supports two formats:
-   *
-   * - V1 format: Requires `event` field (event ID or notification ID)
-   * - V2 format: Optionally use `template` (notification ID) or `content` (Elemental
-   *   content) in addition to `event`
+   * The message every user in the job gets. By default the job sends the template
+   * that `event` maps to, to each user's `recipient`. Set `message` instead to send
+   * a send-style message (a `template` or `content`) to each user's `to`. `event` is
+   * still required then, but ignored.
    */
   message: InboundBulkMessage;
 }
