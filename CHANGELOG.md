@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.4.1](https://github.com/trycourier/courier-node/compare/v10.4.0...v10.4.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** say journey versions come back in one page, with the journey's created time ([#344](https://github.com/trycourier/courier-node/issues/344)) ([d80354f](https://github.com/trycourier/courier-node/commit/d80354f8ecc26aee61b96c89617b25a53f648a30))
+
 ## [10.4.0](https://github.com/trycourier/courier-node/compare/v10.3.0...v10.4.0) (2026-12-03)
 
 
