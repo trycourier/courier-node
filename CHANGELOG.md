@@ -1,5 +1,19 @@
 # Changelog
 
+## [10.4.0](https://github.com/trycourier/courier-node/compare/v10.3.0...v10.4.0) (2026-12-03)
+
+
+### Features
+
+* **api:** journey template versions, optional recipient _type, accurate descriptions ([#342](https://github.com/trycourier/courier-node/issues/342)) ([90c2d91](https://github.com/trycourier/courier-node/commit/90c2d9157b2973fe6b072293bac1593db76fde71))
+
+
+### Bug Fixes
+
+* **api:** content replace requires version ([#343](https://github.com/trycourier/courier-node/issues/343)) ([3888f90](https://github.com/trycourier/courier-node/commit/3888f909a25fd1637dd5308d152dfb7c5945852f))
+* **api:** correct request shapes the MCP end-to-end run found ([#341](https://github.com/trycourier/courier-node/issues/341)) ([584315e](https://github.com/trycourier/courier-node/commit/584315e475614d8ecd7e521497f2c83b6605127f))
+* **api:** say what deleting a provider does to routing strategies ([#286](https://github.com/trycourier/courier-node/issues/286)) ([#339](https://github.com/trycourier/courier-node/issues/339)) ([7666e9a](https://github.com/trycourier/courier-node/commit/7666e9a9692c53c7998a43534aa5e598d6190452))
+
 ## [10.3.0](https://github.com/trycourier/courier-node/compare/v10.2.0...v10.3.0) (2026-11-24)
 
 
