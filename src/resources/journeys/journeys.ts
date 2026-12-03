@@ -207,7 +207,7 @@ export class Journeys extends APIResource {
 
   /**
    * Lists a journey's published versions, most recent first, so you have a version
-   * id to roll back to. Paged by cursor.
+   * id to roll back to. Every version comes back in one page.
    *
    * @example
    * ```ts
@@ -1546,19 +1546,29 @@ export interface JourneyThrottleStaticNode {
  * A published version of a journey.
  */
 export interface JourneyVersionItem {
+  /**
+   * When the journey was created, in epoch milliseconds. It's the same on every
+   * version, so use `published` for when this version went live.
+   */
   created: number | null;
 
   creator: string | null;
 
   name: string;
 
+  /**
+   * When this version was published, in epoch milliseconds.
+   */
   published: number | null;
 
+  /**
+   * The version id, such as `v2`. Pass it to publish to roll back to this version.
+   */
   version: string;
 }
 
 /**
- * Paged list of published journey versions, most recent first.
+ * A journey's published versions, most recent first, all in one page.
  */
 export interface JourneyVersionsListResponse {
   paging: Shared.Paging;
