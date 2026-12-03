@@ -410,7 +410,7 @@ export interface BroadcastListParams {
 
 export interface BroadcastPutContentParams {
   /**
-   * Elemental content payload. The server defaults `version` when omitted.
+   * Elemental content payload. It replaces the template's draft content.
    */
   content: BroadcastPutContentParams.Content;
 
@@ -422,16 +422,16 @@ export interface BroadcastPutContentParams {
 
 export namespace BroadcastPutContentParams {
   /**
-   * Elemental content payload. The server defaults `version` when omitted.
+   * Elemental content payload. It replaces the template's draft content.
    */
   export interface Content {
     elements: Array<Shared.ElementalNode>;
 
     /**
-     * Content version identifier (e.g., `2022-01-01`). Optional; server defaults when
-     * omitted.
+     * The Elemental content version. Use `2022-01-01`. A request without it is
+     * rejected.
      */
-    version?: string;
+    version: string;
   }
 }
 

@@ -463,7 +463,7 @@ export namespace NotificationContentMutationResponse {
  */
 export interface NotificationContentPutRequest {
   /**
-   * Elemental content payload. The server defaults `version` when omitted.
+   * Elemental content payload. It replaces the template's draft content.
    */
   content: NotificationContentPutRequest.Content;
 
@@ -475,16 +475,16 @@ export interface NotificationContentPutRequest {
 
 export namespace NotificationContentPutRequest {
   /**
-   * Elemental content payload. The server defaults `version` when omitted.
+   * Elemental content payload. It replaces the template's draft content.
    */
   export interface Content {
     elements: Array<Shared.ElementalNode>;
 
     /**
-     * Content version identifier (e.g., `2022-01-01`). Optional; server defaults when
-     * omitted.
+     * The Elemental content version. Use `2022-01-01`. A request without it is
+     * rejected.
      */
-    version?: string;
+    version: string;
   }
 }
 
@@ -1251,7 +1251,7 @@ export interface NotificationPublishParams {
 
 export interface NotificationPutContentParams {
   /**
-   * Elemental content payload. The server defaults `version` when omitted.
+   * Elemental content payload. It replaces the template's draft content.
    */
   content: NotificationPutContentParams.Content;
 
@@ -1263,16 +1263,16 @@ export interface NotificationPutContentParams {
 
 export namespace NotificationPutContentParams {
   /**
-   * Elemental content payload. The server defaults `version` when omitted.
+   * Elemental content payload. It replaces the template's draft content.
    */
   export interface Content {
     elements: Array<Shared.ElementalNode>;
 
     /**
-     * Content version identifier (e.g., `2022-01-01`). Optional; server defaults when
-     * omitted.
+     * The Elemental content version. Use `2022-01-01`. A request without it is
+     * rejected.
      */
-    version?: string;
+    version: string;
   }
 }
 

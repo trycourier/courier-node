@@ -185,7 +185,7 @@ describe('resource templates', () => {
   test.skip('putContent: only required params', async () => {
     const responsePromise = client.journeys.templates.putContent('x', {
       templateId: 'x',
-      content: { elements: [{}] },
+      content: { elements: [{}], version: '2022-01-01' },
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
