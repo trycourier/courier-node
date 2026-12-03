@@ -1,5 +1,17 @@
 # Changelog
 
+## [10.4.3](https://github.com/trycourier/courier-node/compare/v10.4.2...v10.4.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** metrics take lookback or start/end, not both, and lookback has no default ([#353](https://github.com/trycourier/courier-node/issues/353)) ([0a4c114](https://github.com/trycourier/courier-node/commit/0a4c1141e0b479caf99aab713036dd4c5d9ae365))
+
+
+### Chores
+
+* **api:** regenerate SDK ([#351](https://github.com/trycourier/courier-node/issues/351)) ([8d478ce](https://github.com/trycourier/courier-node/commit/8d478ce25891bb11115a1a649a2b7eaa5ef30327))
+
 ## [10.4.2](https://github.com/trycourier/courier-node/compare/v10.4.1...v10.4.2) (2026-12-03)
 
 
