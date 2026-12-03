@@ -187,8 +187,9 @@ export class Notifications extends APIResource {
   /**
    * Publish a notification template. Publishes the current draft by default. Pass a
    * version in the request body to publish a specific historical version. Publishing
-   * a historical version also replaces the draft with it, so unpublished changes are
-   * lost.
+   * a historical version restores that version's content to the draft and publishes
+   * it as a new version, so unpublished content changes are lost. The template's
+   * name and tags aren't versioned and stay as they are.
    *
    * @example
    * ```ts
@@ -312,9 +313,10 @@ export class Notifications extends APIResource {
 
   /**
    * Replaces a notification template in full, so send every field rather than only
-   * the ones you want changed. Publish separately to make it live. To edit, start
-   * from the draft (`GET /notifications/{id}?version=draft`), not the published
-   * version, or unpublished changes are lost.
+   * the ones you want changed. The name and tags take effect right away, on the
+   * published template too. Content changes stay on the draft until you publish. To
+   * edit content, start from the draft (`GET /notifications/{id}?version=draft`),
+   * not the published version, or unpublished content changes are lost.
    *
    * @example
    * ```ts
