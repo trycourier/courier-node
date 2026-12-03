@@ -11,8 +11,8 @@ import { path } from '../../../internal/utils/path';
  */
 export class Versions extends APIResource {
   /**
-   * Returns one version of a tenant template, addressed by version number or by
-   * latest, with its content and publish timestamp.
+   * Returns one version of a tenant template, addressed by its version string or by
+   * `latest` or `published`, with its content and publish timestamp.
    *
    * @example
    * ```ts
