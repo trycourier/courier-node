@@ -1,5 +1,19 @@
 # Changelog
 
+## [10.4.2](https://github.com/trycourier/courier-node/compare/v10.4.1...v10.4.2) (2026-12-03)
+
+
+### Chores
+
+* **api:** regenerate SDK ([#346](https://github.com/trycourier/courier-node/issues/346)) ([750fc3d](https://github.com/trycourier/courier-node/commit/750fc3d4e891bb84ae2f12e691deea82c8a3c97a))
+
+
+### Documentation
+
+* **api:** say profile preferences are the legacy store and a replace keeps them [C-22760] ([#349](https://github.com/trycourier/courier-node/issues/349)) ([46f23c4](https://github.com/trycourier/courier-node/commit/46f23c45105f504fe77cfcdb5f16973b7a14acc1))
+* **api:** say replaces start from the draft and rollbacks replace it; real tenant template versions [C-22756] ([#348](https://github.com/trycourier/courier-node/issues/348)) ([cca7f32](https://github.com/trycourier/courier-node/commit/cca7f32edf5514a594f9be95b9fc1d82df7881a9))
+* **api:** say template name and tags aren't versioned, and tenant template reads report v0 [C-22756] ([#350](https://github.com/trycourier/courier-node/issues/350)) ([048a451](https://github.com/trycourier/courier-node/commit/048a45161dfbad1852085c60d3e5125f4e42768b))
+
 ## [10.4.1](https://github.com/trycourier/courier-node/compare/v10.4.0...v10.4.1) (2026-12-03)
 
 
