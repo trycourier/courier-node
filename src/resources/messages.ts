@@ -266,8 +266,8 @@ export interface MessageResendResponse {
 
 export interface MessageListParams {
   /**
-   * A boolean value that indicates whether archived messages should be included in
-   * the response.
+   * Filters on archive state. `true` returns only archived messages, and `false`
+   * returns only messages that are not archived. Leave it out to return both.
    */
   archived?: boolean | null;
 
