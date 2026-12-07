@@ -271,7 +271,10 @@ export class Templates extends APIResource {
    *     templateId: 'x',
    *     notification: {
    *       brand: { id: 'id' },
-   *       content: { elements: [{}], version: '2022-01-01' },
+   *       content: {
+   *         elements: [{ type: 'text' }],
+   *         version: '2022-01-01',
+   *       },
    *       name: 'name',
    *       subscription: { topic_id: 'topic_id' },
    *       tags: ['string'],

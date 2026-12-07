@@ -222,7 +222,7 @@ export interface ElementalActionNode extends ElementalBaseNode {
  * Allows the user to execute an action. Can be a button or a link.
  */
 export interface ElementalActionNodeWithType extends ElementalActionNode {
-  type?: 'action';
+  type: 'action';
 }
 
 export interface ElementalBaseNode {
@@ -314,7 +314,7 @@ export interface ElementalChannelNode extends ElementalBaseNode {
  * for more details.
  */
 export interface ElementalChannelNodeWithType extends ElementalChannelNode {
-  type?: 'channel';
+  type: 'channel';
 }
 
 export interface ElementalContent {
@@ -366,7 +366,7 @@ export interface ElementalDividerNode extends ElementalBaseNode {
  * Renders a dividing line between elements.
  */
 export interface ElementalDividerNodeWithType extends ElementalDividerNode {
-  type?: 'divider';
+  type: 'divider';
 }
 
 /**
@@ -394,7 +394,7 @@ export interface ElementalHTMLNode extends ElementalBaseNode {
  * produces no blocks.
  */
 export interface ElementalHTMLNodeWithType extends ElementalHTMLNode {
-  type?: 'html';
+  type: 'html';
 }
 
 /**
@@ -446,7 +446,7 @@ export interface ElementalImageNode extends ElementalBaseNode {
  * Used to embed an image into the notification.
  */
 export interface ElementalImageNodeWithType extends ElementalImageNode {
-  type?: 'image';
+  type: 'image';
 }
 
 /**
@@ -543,7 +543,7 @@ export interface ElementalListNode extends ElementalBaseNode {
  * `list-item`. Lists nest up to 5 levels deep.
  */
 export interface ElementalListNodeWithType extends ElementalListNode {
-  type?: 'list';
+  type: 'list';
 }
 
 /**
@@ -575,7 +575,7 @@ export interface ElementalMetaNode {
  * in `title`, for example `{{#if data.isUrgent}}Urgent{{else}}Update{{/if}}`.
  */
 export interface ElementalMetaNodeWithType extends ElementalMetaNode {
-  type?: 'meta';
+  type: 'meta';
 }
 
 /**
@@ -613,7 +613,7 @@ export namespace ElementalNodeNonChannel {
    * Represents a body of text to be rendered inside of the notification.
    */
   export interface UnionMember0 extends Shared.ElementalTextNode {
-    type?: 'text';
+    type: 'text';
   }
 
   /**
@@ -624,35 +624,35 @@ export namespace ElementalNodeNonChannel {
    * in `title`, for example `{{#if data.isUrgent}}Urgent{{else}}Update{{/if}}`.
    */
   export interface UnionMember1 extends Shared.ElementalMetaNode {
-    type?: 'meta';
+    type: 'meta';
   }
 
   /**
    * Used to embed an image into the notification.
    */
   export interface UnionMember2 extends Shared.ElementalImageNode {
-    type?: 'image';
+    type: 'image';
   }
 
   /**
    * Allows the user to execute an action. Can be a button or a link.
    */
   export interface UnionMember3 extends Shared.ElementalActionNode {
-    type?: 'action';
+    type: 'action';
   }
 
   /**
    * Renders a dividing line between elements.
    */
   export interface UnionMember4 extends Shared.ElementalDividerNode {
-    type?: 'divider';
+    type: 'divider';
   }
 
   /**
    * Renders a quote block.
    */
   export interface UnionMember5 extends Shared.ElementalQuoteNode {
-    type?: 'quote';
+    type: 'quote';
   }
 
   /**
@@ -660,7 +660,7 @@ export namespace ElementalNodeNonChannel {
    * `list-item`. Lists nest up to 5 levels deep.
    */
   export interface UnionMember6 extends Shared.ElementalListNode {
-    type?: 'list';
+    type: 'list';
   }
 
   /**
@@ -669,7 +669,7 @@ export namespace ElementalNodeNonChannel {
    * produces no blocks.
    */
   export interface UnionMember7 extends Shared.ElementalHTMLNode {
-    type?: 'html';
+    type: 'html';
   }
 }
 
@@ -718,7 +718,7 @@ export interface ElementalQuoteNode extends ElementalBaseNode {
  * Renders a quote block.
  */
 export interface ElementalQuoteNodeWithType extends ElementalQuoteNode {
-  type?: 'quote';
+  type: 'quote';
 }
 
 /**
@@ -860,7 +860,7 @@ export interface ElementalTextNode extends ElementalBaseNode {
  * Represents a body of text to be rendered inside of the notification.
  */
 export interface ElementalTextNodeWithType extends ElementalTextNode {
-  type?: 'text';
+  type: 'text';
 }
 
 /**
