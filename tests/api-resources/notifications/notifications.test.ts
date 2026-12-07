@@ -13,7 +13,7 @@ describe('resource notifications', () => {
     const responsePromise = client.notifications.create({
       notification: {
         brand: { id: 'bnd_01kx4mrd0pfzw8wt7pn7p2fzag' },
-        content: { elements: [{}], version: '2022-01-01' },
+        content: { elements: [{ type: 'channel' }], version: '2022-01-01' },
         name: 'Welcome Email',
         routing: { strategy_id: 'rs_01kx4h2jdafq8bk9amzvy6hbv0' },
         subscription: { topic_id: 'pt_01kx4h2jdafq8bk9a26x0kvd1t' },
@@ -279,7 +279,7 @@ describe('resource notifications', () => {
   // Mock server tests are disabled
   test.skip('putContent: only required params', async () => {
     const responsePromise = client.notifications.putContent('id', {
-      content: { elements: [{}], version: '2022-01-01' },
+      content: { elements: [{ type: 'channel' }], version: '2022-01-01' },
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -454,7 +454,7 @@ describe('resource notifications', () => {
     const responsePromise = client.notifications.replace('id', {
       notification: {
         brand: { id: 'id' },
-        content: { elements: [{}], version: '2022-01-01' },
+        content: { elements: [{ type: 'channel' }], version: '2022-01-01' },
         name: 'Updated Name',
         routing: { strategy_id: 'strategy_id' },
         subscription: { topic_id: 'topic_id' },

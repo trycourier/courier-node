@@ -14,7 +14,7 @@ describe('resource templates', () => {
       channel: 'email',
       notification: {
         brand: { id: 'id' },
-        content: { elements: [{}], version: '2022-01-01' },
+        content: { elements: [{ type: 'channel' }], version: '2022-01-01' },
         name: 'Welcome email',
         subscription: { topic_id: 'topic_id' },
         tags: ['string'],
@@ -223,7 +223,7 @@ describe('resource templates', () => {
   test.skip('putContent: only required params', async () => {
     const responsePromise = client.journeys.templates.putContent('x', {
       templateId: 'x',
-      content: { elements: [{}], version: '2022-01-01' },
+      content: { elements: [{ type: 'channel' }], version: '2022-01-01' },
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -376,7 +376,7 @@ describe('resource templates', () => {
       templateId: 'x',
       notification: {
         brand: { id: 'id' },
-        content: { elements: [{}], version: '2022-01-01' },
+        content: { elements: [{ type: 'text' }], version: '2022-01-01' },
         name: 'name',
         subscription: { topic_id: 'topic_id' },
         tags: ['string'],

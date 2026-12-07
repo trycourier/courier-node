@@ -115,7 +115,7 @@ describe('resource broadcasts', () => {
   // Mock server tests are disabled
   test.skip('putContent: only required params', async () => {
     const responsePromise = client.broadcasts.putContent('broadcastId', {
-      content: { elements: [{}, {}], version: '2022-01-01' },
+      content: { elements: [{ type: 'meta' }, { type: 'text' }], version: '2022-01-01' },
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);

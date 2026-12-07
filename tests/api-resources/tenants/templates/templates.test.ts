@@ -90,7 +90,7 @@ describe('resource templates', () => {
   test.skip('replace: only required params', async () => {
     const responsePromise = client.tenants.templates.replace('template_id', {
       tenant_id: 'tenant_id',
-      template: { content: { elements: [{}], version: '2022-01-01' } },
+      template: { content: { elements: [{ type: 'channel' }], version: '2022-01-01' } },
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
