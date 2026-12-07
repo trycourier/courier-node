@@ -203,21 +203,30 @@ export interface ProfileUpdateParams {
 }
 
 export namespace ProfileUpdateParams {
+  /**
+   * One JSON Patch (RFC 6902) operation.
+   */
   export interface Patch {
     /**
-     * The operation to perform.
+     * The operation to perform: `add`, `remove`, `replace`, `move`, `copy` or `test`.
      */
     op: string;
 
     /**
-     * The JSON path specifying the part of the profile to operate on.
+     * The JSON Pointer to the part of the profile to operate on, such as `/email`.
      */
     path: string;
 
     /**
-     * The value for the operation.
+     * The JSON Pointer to copy or move from, for `move` and `copy`.
      */
-    value: string;
+    from?: string;
+
+    /**
+     * The value for `add`, `replace` and `test`, as any JSON value: a string, number,
+     * boolean, object, array or null. `remove`, `move` and `copy` take no value.
+     */
+    value?: unknown;
   }
 }
 

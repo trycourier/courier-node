@@ -45,15 +45,7 @@ describe('resource profiles', () => {
 
   // Mock server tests are disabled
   test.skip('update: only required params', async () => {
-    const responsePromise = client.profiles.update('user_id', {
-      patch: [
-        {
-          op: 'replace',
-          path: '/email',
-          value: 'jdoe@example.com',
-        },
-      ],
-    });
+    const responsePromise = client.profiles.update('user_id', { patch: [{ op: 'replace', path: '/email' }] });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -70,6 +62,7 @@ describe('resource profiles', () => {
         {
           op: 'replace',
           path: '/email',
+          from: 'from',
           value: 'jdoe@example.com',
         },
       ],

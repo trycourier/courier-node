@@ -173,6 +173,17 @@ export namespace InvokeInvokeAdHocParams {
 
       duration?: string | null;
 
+      /**
+       * A boolean expression that decides whether the step runs. It can read the data of
+       * earlier steps through their `ref`. Leave it out to always run the step.
+       */
+      if?: string | null;
+
+      /**
+       * A name for this step, so later steps can read its data.
+       */
+      ref?: string | null;
+
       until?: string | null;
     }
 
@@ -183,9 +194,38 @@ export namespace InvokeInvokeAdHocParams {
 
       data?: { [key: string]: unknown } | null;
 
+      /**
+       * When the step's idempotency key expires, as a Unix epoch timestamp in seconds or
+       * an ISO 8601 date string.
+       */
+      idempotency_expiry?: string | null;
+
+      /**
+       * An idempotency key for the send this step makes, so the step sends at most once
+       * for the key.
+       */
+      idempotency_key?: string | null;
+
+      /**
+       * A boolean expression that decides whether the step runs. It can read the data of
+       * earlier steps through their `ref`. Leave it out to always run the step.
+       */
+      if?: string | null;
+
+      /**
+       * An object merged into the request Courier sends to the provider, to override
+       * properties or to use provider features Courier doesn't support natively.
+       */
+      override?: { [key: string]: unknown } | null;
+
       profile?: { [key: string]: unknown } | null;
 
       recipient?: string | null;
+
+      /**
+       * A name for this step, so later steps can read its data.
+       */
+      ref?: string | null;
 
       template?: string | null;
     }
@@ -198,6 +238,74 @@ export namespace InvokeInvokeAdHocParams {
       brand?: string | null;
 
       data?: { [key: string]: unknown } | null;
+
+      /**
+       * Fetches data from a webhook for each subscriber before the send.
+       */
+      data_source?: AutomationSendListStep.DataSource | null;
+
+      /**
+       * When the step's idempotency key expires, as a Unix epoch timestamp in seconds or
+       * an ISO 8601 date string.
+       */
+      idempotency_expiry?: string | null;
+
+      /**
+       * An idempotency key for the send this step makes, so the step sends at most once
+       * for the key.
+       */
+      idempotency_key?: string | null;
+
+      /**
+       * A boolean expression that decides whether the step runs. It can read the data of
+       * earlier steps through their `ref`. Leave it out to always run the step.
+       */
+      if?: string | null;
+
+      /**
+       * An object merged into the request Courier sends to the provider, to override
+       * properties or to use provider features Courier doesn't support natively.
+       */
+      override?: { [key: string]: unknown } | null;
+
+      /**
+       * A name for this step, so later steps can read its data.
+       */
+      ref?: string | null;
+
+      /**
+       * A boolean expression that skips the send when it is true.
+       */
+      skip_condition?: string | null;
+
+      /**
+       * The notification template to send to each subscriber. Leave it out to use the
+       * `template` set on the automation invoke request.
+       */
+      template?: string | null;
+    }
+
+    export namespace AutomationSendListStep {
+      /**
+       * Fetches data from a webhook for each subscriber before the send.
+       */
+      export interface DataSource {
+        merge_strategy: 'replace' | 'overwrite' | 'soft-merge' | 'none';
+
+        webhook: DataSource.Webhook;
+      }
+
+      export namespace DataSource {
+        export interface Webhook {
+          method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+
+          url: string;
+
+          body?: string | null;
+
+          headers?: { [key: string]: string } | null;
+        }
+      }
     }
 
     export interface AutomationUpdateProfileStep {
@@ -205,15 +313,37 @@ export namespace InvokeInvokeAdHocParams {
 
       profile: { [key: string]: unknown };
 
+      /**
+       * A boolean expression that decides whether the step runs. It can read the data of
+       * earlier steps through their `ref`. Leave it out to always run the step.
+       */
+      if?: string | null;
+
       merge?: 'none' | 'overwrite' | 'soft-merge' | 'replace' | null;
 
       recipient_id?: string | null;
+
+      /**
+       * A name for this step, so later steps can read its data.
+       */
+      ref?: string | null;
     }
 
     export interface AutomationCancelStep {
       action: 'cancel';
 
       cancelation_token: string;
+
+      /**
+       * A boolean expression that decides whether the step runs. It can read the data of
+       * earlier steps through their `ref`. Leave it out to always run the step.
+       */
+      if?: string | null;
+
+      /**
+       * A name for this step, so later steps can read its data.
+       */
+      ref?: string | null;
     }
 
     export interface AutomationFetchDataStep {
@@ -221,7 +351,18 @@ export namespace InvokeInvokeAdHocParams {
 
       webhook: AutomationFetchDataStep.Webhook;
 
+      /**
+       * A boolean expression that decides whether the step runs. It can read the data of
+       * earlier steps through their `ref`. Leave it out to always run the step.
+       */
+      if?: string | null;
+
       merge_strategy?: 'replace' | 'overwrite' | 'soft-merge' | null;
+
+      /**
+       * A name for this step, so later steps can read its data.
+       */
+      ref?: string | null;
     }
 
     export namespace AutomationFetchDataStep {
@@ -240,6 +381,17 @@ export namespace InvokeInvokeAdHocParams {
       action: 'invoke';
 
       template: string;
+
+      /**
+       * A boolean expression that decides whether the step runs. It can read the data of
+       * earlier steps through their `ref`. Leave it out to always run the step.
+       */
+      if?: string | null;
+
+      /**
+       * A name for this step, so later steps can read its data.
+       */
+      ref?: string | null;
     }
   }
 }
