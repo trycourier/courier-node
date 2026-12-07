@@ -1,6 +1,6 @@
 {
   "name": "@trycourier/courier",
-  "version": "10.4.3",
+  "version": "10.5.1",
   "description": "The official TypeScript library for the Courier API",
   "author": "Courier <support@courier.com>",
   "types": "dist/index.d.ts",
