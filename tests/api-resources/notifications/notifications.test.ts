@@ -45,7 +45,6 @@ describe('resource notifications', () => {
               elements: [
                 {
                   channels: ['string'],
-                  if: 'if',
                   loop: 'loop',
                   ref: 'ref',
                   title: 'Welcome!',
@@ -267,7 +266,6 @@ describe('resource notifications', () => {
             elements: [
               {
                 channels: ['string'],
-                if: 'if',
                 loop: 'loop',
                 ref: 'ref',
                 title: 'Welcome!',
@@ -412,7 +410,6 @@ describe('resource notifications', () => {
               elements: [
                 {
                   channels: ['string'],
-                  if: 'if',
                   loop: 'loop',
                   ref: 'ref',
                   title: 'Updated',

@@ -211,7 +211,6 @@ describe('resource templates', () => {
             elements: [
               {
                 channels: ['string'],
-                if: 'if',
                 loop: 'loop',
                 ref: 'ref',
                 title: 'Welcome!',

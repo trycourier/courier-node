@@ -422,11 +422,20 @@ export interface ElementalImageNodeWithType extends ElementalImageNode {
 /**
  * The meta element contains information describing the notification that may be
  * used by a particular channel or provider. One important field is the title field
- * which will be used as the title for channels that support it.
+ * which will be used as the title for channels that support it. Unlike other
+ * elements, meta does not support `if`. For a conditional subject, use Handlebars
+ * in `title`, for example `{{#if data.isUrgent}}Urgent{{else}}Update{{/if}}`.
  */
-export interface ElementalMetaNode extends ElementalBaseNode {
+export interface ElementalMetaNode {
+  channels?: Array<string> | null;
+
+  loop?: string | null;
+
+  ref?: string | null;
+
   /**
    * The title to be displayed by supported channels. For example, the email subject.
+   * Supports Handlebars, which is how to make it conditional.
    */
   title?: string | null;
 }
@@ -434,7 +443,9 @@ export interface ElementalMetaNode extends ElementalBaseNode {
 /**
  * The meta element contains information describing the notification that may be
  * used by a particular channel or provider. One important field is the title field
- * which will be used as the title for channels that support it.
+ * which will be used as the title for channels that support it. Unlike other
+ * elements, meta does not support `if`. For a conditional subject, use Handlebars
+ * in `title`, for example `{{#if data.isUrgent}}Urgent{{else}}Update{{/if}}`.
  */
 export interface ElementalMetaNodeWithType extends ElementalMetaNode {
   type?: 'meta';
@@ -479,7 +490,9 @@ export namespace ElementalNodeNonChannel {
   /**
    * The meta element contains information describing the notification that may be
    * used by a particular channel or provider. One important field is the title field
-   * which will be used as the title for channels that support it.
+   * which will be used as the title for channels that support it. Unlike other
+   * elements, meta does not support `if`. For a conditional subject, use Handlebars
+   * in `title`, for example `{{#if data.isUrgent}}Urgent{{else}}Update{{/if}}`.
    */
   export interface UnionMember1 extends Shared.ElementalMetaNode {
     type?: 'meta';
