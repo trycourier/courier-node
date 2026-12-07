@@ -131,7 +131,7 @@ describe('resource notifications', () => {
       },
       state: 'DRAFT',
       'Idempotency-Key': 'order-ORD-456-user-123',
-      'x-idempotency-expiration': '1785312000',
+      'x-idempotency-expiration': '604800',
     });
   });
 
@@ -269,7 +269,7 @@ describe('resource notifications', () => {
         {
           version: 'v321669910225',
           'Idempotency-Key': 'order-ORD-456-user-123',
-          'x-idempotency-expiration': '1785312000',
+          'x-idempotency-expiration': '604800',
         },
         { path: '/_stainless_unknown_path' },
       ),

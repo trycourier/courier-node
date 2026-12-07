@@ -27,7 +27,7 @@ describe('resource profiles', () => {
     const response = await client.profiles.create('user_id', {
       profile: { email: 'bar', phone_number: 'bar' },
       'Idempotency-Key': 'order-ORD-456-user-123',
-      'x-idempotency-expiration': '1785312000',
+      'x-idempotency-expiration': '604800',
     });
   });
 

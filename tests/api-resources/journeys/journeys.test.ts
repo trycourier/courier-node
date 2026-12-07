@@ -94,7 +94,7 @@ describe('resource journeys', () => {
       enabled: true,
       state: 'DRAFT',
       'Idempotency-Key': 'order-ORD-456-user-123',
-      'x-idempotency-expiration': '1785312000',
+      'x-idempotency-expiration': '604800',
     });
   });
 
@@ -167,7 +167,7 @@ describe('resource journeys', () => {
     const response = await client.journeys.cancel({
       cancelation_token: 'x',
       'Idempotency-Key': 'order-ORD-456-user-123',
-      'x-idempotency-expiration': '1785312000',
+      'x-idempotency-expiration': '604800',
     });
   });
 
@@ -216,7 +216,7 @@ describe('resource journeys', () => {
         {
           version: 'v321669910225',
           'Idempotency-Key': 'order-ORD-456-user-123',
-          'x-idempotency-expiration': '1785312000',
+          'x-idempotency-expiration': '604800',
         },
         { path: '/_stainless_unknown_path' },
       ),

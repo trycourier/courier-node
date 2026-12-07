@@ -28,7 +28,7 @@ describe('resource providers', () => {
       settings: { api_key: 'bar' },
       title: 'Production SendGrid',
       'Idempotency-Key': 'order-ORD-456-user-123',
-      'x-idempotency-expiration': '1785312000',
+      'x-idempotency-expiration': '604800',
     });
   });
 
