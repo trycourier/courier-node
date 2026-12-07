@@ -755,7 +755,7 @@ export namespace JourneyNode {
 
     /**
      * ISO 8601 duration. Quiet window that releases the batch when it elapses with no
-     * new contributing events. Must be less than `max_wait_period`.
+     * new contributing events. Can't be longer than `max_wait_period`.
      */
     wait_period: string;
 
@@ -1701,10 +1701,10 @@ export interface JourneyCreateParams {
   'Idempotency-Key'?: string;
 
   /**
-   * Header param: How long the idempotency key remains valid, as a Unix epoch
-   * timestamp in seconds or an ISO 8601 date string. Only applies when
-   * `Idempotency-Key` is provided. If omitted, the key is retained for 25 hours; the
-   * maximum is 1 year.
+   * Header param: How long to keep the idempotency key, in seconds, such as `604800`
+   * for one week. Send a number of seconds, not a timestamp or date: the API caps
+   * any value at 1 year (`31536000`). Only applies when `Idempotency-Key` is
+   * provided. If omitted, the key is retained for 25 hours.
    */
   'x-idempotency-expiration'?: string;
 }
@@ -1750,10 +1750,10 @@ export declare namespace JourneyCancelParams {
     'Idempotency-Key'?: string;
 
     /**
-     * Header param: How long the idempotency key remains valid, as a Unix epoch
-     * timestamp in seconds or an ISO 8601 date string. Only applies when
-     * `Idempotency-Key` is provided. If omitted, the key is retained for 25 hours; the
-     * maximum is 1 year.
+     * Header param: How long to keep the idempotency key, in seconds, such as `604800`
+     * for one week. Send a number of seconds, not a timestamp or date: the API caps
+     * any value at 1 year (`31536000`). Only applies when `Idempotency-Key` is
+     * provided. If omitted, the key is retained for 25 hours.
      */
     'x-idempotency-expiration'?: string;
   }
@@ -1775,10 +1775,10 @@ export declare namespace JourneyCancelParams {
     'Idempotency-Key'?: string;
 
     /**
-     * Header param: How long the idempotency key remains valid, as a Unix epoch
-     * timestamp in seconds or an ISO 8601 date string. Only applies when
-     * `Idempotency-Key` is provided. If omitted, the key is retained for 25 hours; the
-     * maximum is 1 year.
+     * Header param: How long to keep the idempotency key, in seconds, such as `604800`
+     * for one week. Send a number of seconds, not a timestamp or date: the API caps
+     * any value at 1 year (`31536000`). Only applies when `Idempotency-Key` is
+     * provided. If omitted, the key is retained for 25 hours.
      */
     'x-idempotency-expiration'?: string;
   }
@@ -1820,10 +1820,10 @@ export interface JourneyInvokeParams {
   'Idempotency-Key'?: string;
 
   /**
-   * Header param: How long the idempotency key remains valid, as a Unix epoch
-   * timestamp in seconds or an ISO 8601 date string. Only applies when
-   * `Idempotency-Key` is provided. If omitted, the key is retained for 25 hours; the
-   * maximum is 1 year.
+   * Header param: How long to keep the idempotency key, in seconds, such as `604800`
+   * for one week. Send a number of seconds, not a timestamp or date: the API caps
+   * any value at 1 year (`31536000`). Only applies when `Idempotency-Key` is
+   * provided. If omitted, the key is retained for 25 hours.
    */
   'x-idempotency-expiration'?: string;
 }
@@ -1845,10 +1845,10 @@ export interface JourneyPublishParams {
   'Idempotency-Key'?: string;
 
   /**
-   * Header param: How long the idempotency key remains valid, as a Unix epoch
-   * timestamp in seconds or an ISO 8601 date string. Only applies when
-   * `Idempotency-Key` is provided. If omitted, the key is retained for 25 hours; the
-   * maximum is 1 year.
+   * Header param: How long to keep the idempotency key, in seconds, such as `604800`
+   * for one week. Send a number of seconds, not a timestamp or date: the API caps
+   * any value at 1 year (`31536000`). Only applies when `Idempotency-Key` is
+   * provided. If omitted, the key is retained for 25 hours.
    */
   'x-idempotency-expiration'?: string;
 }

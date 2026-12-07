@@ -28,7 +28,7 @@ describe('resource workspacePreferences', () => {
       has_custom_routing: true,
       routing_options: ['direct_message'],
       'Idempotency-Key': 'order-ORD-456-user-123',
-      'x-idempotency-expiration': '1785312000',
+      'x-idempotency-expiration': '604800',
     });
   });
 
@@ -119,7 +119,7 @@ describe('resource workspacePreferences', () => {
           description: 'Choose what you hear from us about.',
           heading: 'Notification Preferences',
           'Idempotency-Key': 'order-ORD-456-user-123',
-          'x-idempotency-expiration': '1785312000',
+          'x-idempotency-expiration': '604800',
         },
         { path: '/_stainless_unknown_path' },
       ),

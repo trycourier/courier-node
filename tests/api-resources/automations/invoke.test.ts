@@ -56,7 +56,7 @@ describe('resource invoke', () => {
       recipient: 'user-yes',
       template: 'template',
       'Idempotency-Key': 'order-ORD-456-user-123',
-      'x-idempotency-expiration': '1785312000',
+      'x-idempotency-expiration': '604800',
     });
   });
 
@@ -83,7 +83,7 @@ describe('resource invoke', () => {
       profile: { email: 'bar' },
       template: 'template',
       'Idempotency-Key': 'order-ORD-456-user-123',
-      'x-idempotency-expiration': '1785312000',
+      'x-idempotency-expiration': '604800',
     });
   });
 });

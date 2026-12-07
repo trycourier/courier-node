@@ -118,7 +118,7 @@ describe('resource templates', () => {
       providerKey: 'x',
       state: 'state',
       'Idempotency-Key': 'order-ORD-456-user-123',
-      'x-idempotency-expiration': '1785312000',
+      'x-idempotency-expiration': '604800',
     });
   });
 
@@ -215,7 +215,7 @@ describe('resource templates', () => {
       templateId: 'x',
       version: 'v321669910225',
       'Idempotency-Key': 'order-ORD-456-user-123',
-      'x-idempotency-expiration': '1785312000',
+      'x-idempotency-expiration': '604800',
     });
   });
 
