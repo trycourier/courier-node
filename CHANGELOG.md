@@ -1,5 +1,19 @@
 # Changelog
 
+## [10.5.0](https://github.com/trycourier/courier-node/compare/v10.4.3...v10.5.0) (2026-12-07)
+
+
+### Features
+
+* **api:** accept automation step conditions, Elemental text runs, typed audience values and JSON Patch values ([#358](https://github.com/trycourier/courier-node/issues/358)) ([63e90ef](https://github.com/trycourier/courier-node/commit/63e90efd726b42330adc633b01794b87b03da535))
+
+
+### Bug Fixes
+
+* **agent-tools:** keep slash ids in one path segment, drop null and empty query values, refuse misplaced arguments ([#354](https://github.com/trycourier/courier-node/issues/354)) ([dfa4971](https://github.com/trycourier/courier-node/commit/dfa49716b5013f5b44a36cd5f813b49e7a5dcc78))
+* **api:** drop `if` from ElementalMetaNode [C-23114] ([#356](https://github.com/trycourier/courier-node/issues/356)) ([1edfc0f](https://github.com/trycourier/courier-node/commit/1edfc0fb240b973e391a9d954dcf8e74f4c3761c))
+* **api:** tenant template published_at is null for a never-published draft [C-23174] ([#357](https://github.com/trycourier/courier-node/issues/357)) ([e6f0f3a](https://github.com/trycourier/courier-node/commit/e6f0f3a577ad3cf9eab8b17cf29d5f8f687231eb))
+
 ## [10.4.3](https://github.com/trycourier/courier-node/compare/v10.4.2...v10.4.3) (2026-12-03)
 
 
