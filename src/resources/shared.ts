@@ -33,20 +33,36 @@ export interface AudienceFilter {
 }
 
 /**
- * Filter configuration for audience membership containing an array of filter rules
+ * The audience's filter: a group of rules (`operator` and `filters`), or a single
+ * condition (`operator`, `path` and `value`).
  */
 export interface AudienceFilterConfig {
   /**
-   * Array of filter rules (single conditions or nested groups)
+   * Array of filter rules (single conditions or nested groups). Used for a group.
    */
-  filters: Array<FilterConfig>;
+  filters?: Array<FilterConfig>;
 
   /**
-   * The logical operator (AND/OR) combining the rules in `filters`. Required when
-   * `filters` contains more than one rule. If omitted, the top-level `operator`
-   * field on the request is used instead.
+   * For a group, the logical operator (AND/OR) combining the rules in `filters`.
+   * Required when `filters` contains more than one rule. If omitted, the top-level
+   * `operator` field on the request is used instead. For a single condition, a
+   * comparison operator such as `EQ` or `GT`.
    */
-  operator?: 'AND' | 'OR';
+  operator?: string;
+
+  /**
+   * The attribute path from the user profile to filter on. Used for a single
+   * condition.
+   */
+  path?: string;
+
+  /**
+   * The value to compare against: a string, number or boolean. Send numbers and
+   * booleans as JSON numbers and booleans, because `EQ` compares types too, so
+   * `"true"` doesn't match `true`. Required for single filter conditions, not used
+   * for nested filter groups.
+   */
+  value?: FilterValue;
 }
 
 /**
@@ -246,6 +262,13 @@ export interface ElementalChannelNode extends ElementalBaseNode {
   elements?: Array<ElementalNodeNonChannel> | null;
 
   /**
+   * Email only. The CSS `font-family` stack for the rendered email, such as
+   * `Roboto, Arial, sans-serif`. Google Fonts are loaded automatically. Defaults to
+   * `Helvetica, Arial, sans-serif`.
+   */
+  font_family?: string | null;
+
+  /**
    * Email only. Document-level base font size (CSS px, e.g. `16px`) for body content
    * — text, quote, list and action button labels. Heading styles (`h1`/`h2`/`h3`)
    * and `subtext` keep their preset sizes.
@@ -257,6 +280,13 @@ export interface ElementalChannelNode extends ElementalBaseNode {
    * `24px` or `1.5`) applied to all body content unless overridden per block.
    */
   line_height?: string | null;
+
+  /**
+   * Region specific content. See
+   * [locales docs](https://www.courier.com/docs/platform/content/elemental/locales/)
+   * for more details.
+   */
+  locales?: Locales | null;
 
   /**
    * Email only. Document-level body padding applied once around the email body, as a
@@ -420,6 +450,103 @@ export interface ElementalImageNodeWithType extends ElementalImageNode {
 }
 
 /**
+ * One item of a list.
+ */
+export interface ElementalListItemNode {
+  /**
+   * The item's content: inline runs (`string`, `link` or `img`, as in a text
+   * element's `elements`), and optionally a nested `list`.
+   */
+  elements: Array<{ [key: string]: unknown }>;
+
+  type: 'list-item';
+
+  id?: string | null;
+
+  background_color?: string | null;
+
+  border_color?: string | null;
+
+  border_size?: string | null;
+
+  /**
+   * A condition that decides whether the item renders.
+   */
+  if?: string | null;
+
+  /**
+   * Region specific content. See
+   * [locales docs](https://www.courier.com/docs/platform/content/elemental/locales/)
+   * for more details.
+   */
+  locales?: Locales | null;
+
+  /**
+   * A data path to repeat the item for each entry of.
+   */
+  loop?: string | null;
+
+  padding?: string | null;
+}
+
+/**
+ * Renders an ordered (numbered) or unordered (bulleted) list. Each child is a
+ * `list-item`. Lists nest up to 5 levels deep.
+ */
+export interface ElementalListNode extends ElementalBaseNode {
+  /**
+   * The list's items.
+   */
+  elements: Array<ElementalListItemNode>;
+
+  /**
+   * Whether the list is numbered (`ordered`) or bulleted (`unordered`).
+   */
+  list_type: 'ordered' | 'unordered';
+
+  /**
+   * CSS px font size for the whole list, e.g. `16px`. Email only.
+   */
+  font_size?: string | null;
+
+  /**
+   * A link URL for the bullet image.
+   */
+  imgHref?: string | null;
+
+  /**
+   * The URL of an image to use as the bullet.
+   */
+  imgSrc?: string | null;
+
+  /**
+   * CSS line height for the whole list, as a px value or a unitless multiplier, e.g.
+   * `24px` or `1.5`. Email only.
+   */
+  line_height?: string | null;
+
+  /**
+   * Region specific content. See
+   * [locales docs](https://www.courier.com/docs/platform/content/elemental/locales/)
+   * for more details.
+   */
+  locales?: Locales | null;
+
+  /**
+   * CSS padding for the list.
+   */
+  padding?: string | null;
+}
+
+/**
+ * Renders an ordered (numbered) or unordered (bulleted) list. Each child is a
+ * `list-item`. Lists nest up to 5 levels deep.
+ */
+export interface ElementalListNodeWithType extends ElementalListNode {
+  type?: 'list';
+}
+
+/**
  * The meta element contains information describing the notification that may be
  * used by a particular channel or provider. One important field is the title field
  * which will be used as the title for channels that support it. Unlike other
@@ -462,6 +589,7 @@ export type ElementalNode =
   | ElementalActionNodeWithType
   | ElementalDividerNodeWithType
   | ElementalQuoteNodeWithType
+  | ElementalListNodeWithType
   | ElementalHTMLNodeWithType;
 
 /**
@@ -477,7 +605,8 @@ export type ElementalNodeNonChannel =
   | ElementalNodeNonChannel.UnionMember3
   | ElementalNodeNonChannel.UnionMember4
   | ElementalNodeNonChannel.UnionMember5
-  | ElementalNodeNonChannel.UnionMember6;
+  | ElementalNodeNonChannel.UnionMember6
+  | ElementalNodeNonChannel.UnionMember7;
 
 export namespace ElementalNodeNonChannel {
   /**
@@ -527,11 +656,19 @@ export namespace ElementalNodeNonChannel {
   }
 
   /**
+   * Renders an ordered (numbered) or unordered (bulleted) list. Each child is a
+   * `list-item`. Lists nest up to 5 levels deep.
+   */
+  export interface UnionMember6 extends Shared.ElementalListNode {
+    type?: 'list';
+  }
+
+  /**
    * Raw HTML string inside an Elemental document. When rendering a message, this
    * node is turned into output only for the email channel; for other channels it
    * produces no blocks.
    */
-  export interface UnionMember6 extends Shared.ElementalHTMLNode {
+  export interface UnionMember7 extends Shared.ElementalHTMLNode {
     type?: 'html';
   }
 }
@@ -585,6 +722,67 @@ export interface ElementalQuoteNodeWithType extends ElementalQuoteNode {
 }
 
 /**
+ * One inline run of a text element: a `string` with `content`, a `link` with
+ * `content` and `href`, or an `img` with `src`. Style fields apply to the run.
+ */
+export interface ElementalTextContent {
+  type: 'string' | 'link' | 'img';
+
+  /**
+   * Alternate text for an `img`.
+   */
+  alt_text?: string;
+
+  bold?: boolean;
+
+  /**
+   * CSS color of the run's text.
+   */
+  color?: string;
+
+  /**
+   * The run's text. Required for `string` and `link`.
+   */
+  content?: string;
+
+  /**
+   * Turns off click tracking for a `link` or `img`.
+   */
+  disable_tracking?: boolean;
+
+  /**
+   * CSS font size of the run's text, such as `16px`.
+   */
+  font_size?: string;
+
+  /**
+   * CSS background color behind the run's text.
+   */
+  highlight?: string;
+
+  /**
+   * The URL a `link` (required) or an `img` opens.
+   */
+  href?: string;
+
+  italic?: boolean;
+
+  /**
+   * The image URL. Required for `img`.
+   */
+  src?: string;
+
+  strikethrough?: boolean;
+
+  underline?: boolean;
+
+  /**
+   * CSS width for an `img`, such as `50px`.
+   */
+  width?: string;
+}
+
+/**
  * Represents a body of text to be rendered inside of the notification.
  */
 export interface ElementalTextNode extends ElementalBaseNode {
@@ -608,6 +806,13 @@ export interface ElementalTextNode extends ElementalBaseNode {
    * specified, or the elements field
    */
   content?: string;
+
+  /**
+   * The text as inline runs (string, link and img), each with its own styling. Set
+   * this, `content`, or both. When both are set, Courier uses `elements` and ignores
+   * `content`.
+   */
+  elements?: Array<ElementalTextContent> | null;
 
   /**
    * CSS px font size for this text block, e.g. `16px`. Overrides the size of the
@@ -689,11 +894,21 @@ export interface FilterConfig {
   path?: string;
 
   /**
-   * The value to compare against. Required for single filter conditions, not used
+   * The value to compare against: a string, number or boolean. Send numbers and
+   * booleans as JSON numbers and booleans, because `EQ` compares types too, so
+   * `"true"` doesn't match `true`. Required for single filter conditions, not used
    * for nested filter groups.
    */
-  value?: string;
+  value?: FilterValue;
 }
+
+/**
+ * The value to compare against: a string, number or boolean. Send numbers and
+ * booleans as JSON numbers and booleans, because `EQ` compares types too, so
+ * `"true"` doesn't match `true`. Required for single filter conditions, not used
+ * for nested filter groups.
+ */
+export type FilterValue = string | number | boolean;
 
 export interface Intercom {
   from: string;
@@ -744,8 +959,30 @@ export interface ListRecipient {
 export type Locales = { [key: string]: Locales.item };
 
 export namespace Locales {
+  /**
+   * One element's content for one locale. Set the fields of the element being
+   * localized: `content` for text, quote and html, `title` for meta, `href` and
+   * `src` for action and image, and `elements` or `raw` for channel, list and
+   * list-item.
+   */
   export interface item {
-    content: string;
+    content?: string | null;
+
+    /**
+     * The elements to render for this locale instead of the element's own.
+     */
+    elements?: Array<{ [key: string]: unknown }> | null;
+
+    href?: string | null;
+
+    /**
+     * Raw provider content for this locale instead of the channel's own.
+     */
+    raw?: { [key: string]: unknown } | null;
+
+    src?: string | null;
+
+    title?: string | null;
   }
 }
 

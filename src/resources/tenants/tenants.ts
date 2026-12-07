@@ -44,6 +44,9 @@ export class Tenants extends APIResource {
    * Creates or replaces a tenant from a name, parent, brand, properties, and default
    * preferences supplied in the request body.
    *
+   * This replaces the whole tenant: a field left out of the body is cleared. To
+   * change one field, retrieve the tenant first and send it back with your change.
+   *
    * @example
    * ```ts
    * const tenant = await client.tenants.update('tenant_id', {

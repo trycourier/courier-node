@@ -133,7 +133,8 @@ export interface Audience {
   updated_at: string;
 
   /**
-   * Filter configuration for audience membership containing an array of filter rules
+   * The audience's filter: a group of rules (`operator` and `filters`), or a single
+   * condition (`operator`, `path` and `value`).
    */
   filter?: Shared.AudienceFilterConfig | null;
 
@@ -181,7 +182,8 @@ export interface AudienceUpdateParams {
   description?: string | null;
 
   /**
-   * Filter configuration for audience membership containing an array of filter rules
+   * The audience's filter: a group of rules (`operator` and `filters`), or a single
+   * condition (`operator`, `path` and `value`).
    */
   filter?: Shared.AudienceFilterConfig | null;
 

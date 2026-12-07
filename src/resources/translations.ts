@@ -34,6 +34,10 @@ export class Translations extends APIResource {
    * Uploads the translation strings for one domain and locale. Courier uses them to
    * render localized content for recipients in that locale.
    *
+   * This replaces the whole `.po` file for the locale: any string left out of the
+   * body is removed. To add or change one string, retrieve the current file first
+   * and send it back with your change.
+   *
    * @example
    * ```ts
    * await client.translations.update('locale', {
