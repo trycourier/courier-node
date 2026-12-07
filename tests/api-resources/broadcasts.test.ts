@@ -133,7 +133,6 @@ describe('resource broadcasts', () => {
         elements: [
           {
             channels: ['string'],
-            if: 'if',
             loop: 'loop',
             ref: 'ref',
             title: 'Spring Sale is here',
