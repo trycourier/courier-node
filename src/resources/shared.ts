@@ -792,14 +792,19 @@ export interface ElementalTextNode extends ElementalBaseNode {
   align?: 'left' | 'center' | 'right';
 
   /**
-   * Apply bold to the text
+   * A background color for the text block. Any valid CSS color value.
    */
-  bold?: string | null;
+  background_color?: string | null;
 
   /**
-   * Specifies the color of text. Can be any valid css color value
+   * A border color for the text block. Any valid CSS color value.
    */
-  color?: string | null;
+  border_color?: string | null;
+
+  /**
+   * The border width for the text block, e.g. `1px`.
+   */
+  border_size?: string | null;
 
   /**
    * The text content displayed in the notification. Either this field must be
@@ -823,11 +828,6 @@ export interface ElementalTextNode extends ElementalBaseNode {
   format?: 'markdown' | null;
 
   /**
-   * Apply italics to the text
-   */
-  italic?: string | null;
-
-  /**
    * CSS line height for this text block, as a px value or a unitless multiplier,
    * e.g. `24px` or `1.5`. Email only.
    */
@@ -841,19 +841,14 @@ export interface ElementalTextNode extends ElementalBaseNode {
   locales?: Locales | null;
 
   /**
-   * Apply a strike through the text
+   * CSS padding for the text block, e.g. `8px 16px`.
    */
-  strikethrough?: string | null;
+  padding?: string | null;
 
   /**
    * Allows the text to be rendered as a heading level.
    */
   text_style?: TextStyle | null;
-
-  /**
-   * Apply an underline to the text
-   */
-  underline?: string | null;
 }
 
 /**
@@ -990,7 +985,8 @@ export type MessageChannels = { [key: string]: Channel };
 
 export interface MessageContext {
   /**
-   * Tenant id used to load brand/default preferences/context.
+   * Tenant id used to load brand/default preferences/context. Also selects the
+   * tenant whose template a `tenant/<template_id>` send renders.
    */
   tenant_id?: string | null;
 }
@@ -1220,7 +1216,7 @@ export interface SlackRecipient {
   slack: Slack;
 }
 
-export type TextStyle = 'text' | 'h1' | 'h2' | 'subtext';
+export type TextStyle = 'text' | 'h1' | 'h2' | 'h3' | 'subtext';
 
 export interface Timeouts {
   channel?: number | null;

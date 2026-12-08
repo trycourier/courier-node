@@ -26,7 +26,7 @@ describe('resource schedules', () => {
     await expect(
       client.digests.schedules.listInstances(
         'schedule_id',
-        { cursor: 'cursor', limit: 100 },
+        { cursor: 'cursor', limit: 1 },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(Courier.NotFoundError);

@@ -1176,6 +1176,12 @@ export interface NotificationListParams {
   event_id?: string;
 
   /**
+   * The number of templates to return per page. Defaults to 25, with a maximum
+   * of 100.
+   */
+  limit?: number;
+
+  /**
    * Include template notes in the response. Only applies to legacy templates.
    */
   notes?: boolean | null;
