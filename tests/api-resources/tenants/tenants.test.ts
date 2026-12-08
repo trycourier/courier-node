@@ -72,7 +72,7 @@ describe('resource tenants', () => {
       client.tenants.list(
         {
           cursor: 'cursor',
-          limit: 0,
+          limit: 1,
           parent_tenant_id: 'parent_tenant_id',
         },
         { path: '/_stainless_unknown_path' },

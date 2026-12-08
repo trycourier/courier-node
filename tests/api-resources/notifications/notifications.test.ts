@@ -56,8 +56,9 @@ describe('resource notifications', () => {
                   loop: 'loop',
                   ref: 'ref',
                   align: 'left',
-                  bold: 'bold',
-                  color: 'color',
+                  background_color: 'background_color',
+                  border_color: 'border_color',
+                  border_size: 'border_size',
                   content: 'Hello {{data.name}}.',
                   elements: [
                     {
@@ -79,7 +80,6 @@ describe('resource notifications', () => {
                   ],
                   font_size: 'font_size',
                   format: 'markdown',
-                  italic: 'italic',
                   line_height: 'line_height',
                   locales: {
                     foo: {
@@ -91,9 +91,8 @@ describe('resource notifications', () => {
                       title: 'title',
                     },
                   },
-                  strikethrough: 'strikethrough',
+                  padding: 'padding',
                   text_style: 'text',
-                  underline: 'underline',
                   type: 'text',
                 },
               ],
@@ -175,6 +174,7 @@ describe('resource notifications', () => {
         {
           cursor: 'cursor',
           event_id: 'event_id',
+          limit: 1,
           notes: true,
           tags: 'tags',
         },
@@ -315,8 +315,9 @@ describe('resource notifications', () => {
                 loop: 'loop',
                 ref: 'ref',
                 align: 'left',
-                bold: 'bold',
-                color: 'color',
+                background_color: 'background_color',
+                border_color: 'border_color',
+                border_size: 'border_size',
                 content: 'Hello {{data.name}}.',
                 elements: [
                   {
@@ -338,7 +339,6 @@ describe('resource notifications', () => {
                 ],
                 font_size: 'font_size',
                 format: 'markdown',
-                italic: 'italic',
                 line_height: 'line_height',
                 locales: {
                   foo: {
@@ -350,9 +350,8 @@ describe('resource notifications', () => {
                     title: 'title',
                   },
                 },
-                strikethrough: 'strikethrough',
+                padding: 'padding',
                 text_style: 'text',
-                underline: 'underline',
                 type: 'text',
               },
             ],
@@ -497,8 +496,9 @@ describe('resource notifications', () => {
                   loop: 'loop',
                   ref: 'ref',
                   align: 'left',
-                  bold: 'bold',
-                  color: 'color',
+                  background_color: 'background_color',
+                  border_color: 'border_color',
+                  border_size: 'border_size',
                   content: 'Updated content.',
                   elements: [
                     {
@@ -520,7 +520,6 @@ describe('resource notifications', () => {
                   ],
                   font_size: 'font_size',
                   format: 'markdown',
-                  italic: 'italic',
                   line_height: 'line_height',
                   locales: {
                     foo: {
@@ -532,9 +531,8 @@ describe('resource notifications', () => {
                       title: 'title',
                     },
                   },
-                  strikethrough: 'strikethrough',
+                  padding: 'padding',
                   text_style: 'text',
-                  underline: 'underline',
                   type: 'text',
                 },
               ],

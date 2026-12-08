@@ -144,8 +144,9 @@ describe('resource broadcasts', () => {
             loop: 'loop',
             ref: 'ref',
             align: 'left',
-            bold: 'bold',
-            color: 'color',
+            background_color: 'background_color',
+            border_color: 'border_color',
+            border_size: 'border_size',
             content: 'Hello! Check out our spring sale.',
             elements: [
               {
@@ -167,7 +168,6 @@ describe('resource broadcasts', () => {
             ],
             font_size: 'font_size',
             format: 'markdown',
-            italic: 'italic',
             line_height: 'line_height',
             locales: {
               foo: {
@@ -179,9 +179,8 @@ describe('resource broadcasts', () => {
                 title: 'title',
               },
             },
-            strikethrough: 'strikethrough',
+            padding: 'padding',
             text_style: 'text',
-            underline: 'underline',
             type: 'text',
           },
         ],

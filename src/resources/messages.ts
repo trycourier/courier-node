@@ -12,7 +12,9 @@ import { path } from '../internal/utils/path';
 export class Messages extends APIResource {
   /**
    * Returns a sent message's status, recipient, event, and per-provider delivery
-   * detail, with timestamps for enqueued, sent, delivered, opened, and clicked.
+   * detail, with timestamps for enqueued, sent, delivered, opened, and clicked. A
+   * message held by `delay` returns 404 until it is sent. To stop one, pass the
+   * `requestId` the send returned to the cancel endpoint.
    */
   retrieve(messageID: string, options?: RequestOptions): APIPromise<MessageRetrieveResponse> {
     return this._client.get(path`/messages/${messageID}`, options);
