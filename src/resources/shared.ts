@@ -789,7 +789,7 @@ export interface ElementalTextNode extends ElementalBaseNode {
   /**
    * Text alignment.
    */
-  align?: 'left' | 'center' | 'right';
+  align?: 'left' | 'center' | 'right' | 'full';
 
   /**
    * A background color for the text block. Any valid CSS color value.
