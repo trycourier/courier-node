@@ -1,5 +1,18 @@
 # Changelog
 
+## [10.5.1](https://github.com/trycourier/courier-node/compare/v10.5.0...v10.5.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **api:** require type on every Elemental node in requests ([#361](https://github.com/trycourier/courier-node/issues/361)) ([feefc78](https://github.com/trycourier/courier-node/commit/feefc782e304eea0c3321896bf18bdaf7ebc5823))
+
+
+### Documentation
+
+* **api:** correct wait_period and x-idempotency-expiration descriptions ([#362](https://github.com/trycourier/courier-node/issues/362)) ([ec62135](https://github.com/trycourier/courier-node/commit/ec621359211eca0389cb12123573d8a07237586c))
+* **api:** re-adding a list subscriber keeps their preferences ([#359](https://github.com/trycourier/courier-node/issues/359)) ([6553208](https://github.com/trycourier/courier-node/commit/65532084bb9b1bed9a57a2ebccf14d69ab9efaf9))
+
 ## [10.5.0](https://github.com/trycourier/courier-node/compare/v10.4.3...v10.5.0) (2026-12-07)
 
 
