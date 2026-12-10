@@ -129,6 +129,7 @@ describe('resource templates', () => {
                     {
                       type: 'string',
                       alt_text: 'alt_text',
+                      background_color: 'background_color',
                       bold: true,
                       color: 'color',
                       content: 'content',
