@@ -733,6 +733,12 @@ export interface ElementalTextContent {
    */
   alt_text?: string;
 
+  /**
+   * CSS background color behind the run's text, such as `#FFF59D`. Use a hex,
+   * `rgb()`, `hsl()`, or named color. Applies to email.
+   */
+  background_color?: string;
+
   bold?: boolean;
 
   /**
