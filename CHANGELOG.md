@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.6.0](https://github.com/trycourier/courier-node/compare/v10.5.2...v10.6.0) (2026-12-10)
+
+
+### Features
+
+* **api:** add background_color to Elemental text runs ([#366](https://github.com/trycourier/courier-node/issues/366)) ([795afd6](https://github.com/trycourier/courier-node/commit/795afd6bc20beff8f2dd668bf7d79f4db9a88ce7))
+
 ## [10.5.2](https://github.com/trycourier/courier-node/compare/v10.5.1...v10.5.2) (2026-12-08)
 
 
