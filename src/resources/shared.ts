@@ -142,12 +142,20 @@ export type Discord = SendToChannel | SendDirectMessage;
  */
 export interface ElementalActionNode extends ElementalBaseNode {
   /**
-   * The text content of the action shown to the user.
+   * The text content of the action shown to the user. Supports Handlebars. How a
+   * variable resolves depends on the content's `scope`. Under `strict`, which every
+   * notification template uses, write `{{data.name}}`, `{{profile.email}}`,
+   * `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare
+   * `{{name}}` renders as an empty string. Under `default`, which inline
+   * `message.content` and tenant templates use when `scope` is left out, `{{name}}`
+   * reads the send's `data` and `{{data.name}}` renders as an empty string. Block
+   * helpers such as `{{#if ...}}` and partials work under both.
    */
   content: string;
 
   /**
-   * The target URL of the action.
+   * The target URL of the action. Supports Handlebars, resolved the same way as
+   * `content`.
    */
   href: string;
 
@@ -332,7 +340,9 @@ export interface ElementalContent {
    * `{{data.name}}` renders as an empty string. Templates saved in Design Studio are
    * `strict`. When omitted, the content is `default`. A write that replaces a
    * template's content resets it to `default` unless the request sends `scope`
-   * again.
+   * again. Under `default`, the `tenant` namespace and built-in values such as
+   * `{{recipient}}` aren't on the root either, so `{{tenant.name}}` renders empty.
+   * Reach the tenant with `{{path "tenant.name"}}` there.
    */
   scope?: 'default' | 'strict';
 }
@@ -376,7 +386,14 @@ export interface ElementalDividerNodeWithType extends ElementalDividerNode {
  */
 export interface ElementalHTMLNode extends ElementalBaseNode {
   /**
-   * Raw HTML string to render inside the notification.
+   * Raw HTML string to render inside the notification. Supports Handlebars. How a
+   * variable resolves depends on the content's `scope`. Under `strict`, which every
+   * notification template uses, write `{{data.name}}`, `{{profile.email}}`,
+   * `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare
+   * `{{name}}` renders as an empty string. Under `default`, which inline
+   * `message.content` and tenant templates use when `scope` is left out, `{{name}}`
+   * reads the send's `data` and `{{data.name}}` renders as an empty string. Block
+   * helpers such as `{{#if ...}}` and partials work under both.
    */
   content: string;
 
@@ -562,7 +579,14 @@ export interface ElementalMetaNode {
 
   /**
    * The title to be displayed by supported channels. For example, the email subject.
-   * Supports Handlebars, which is how to make it conditional.
+   * Supports Handlebars. How a variable resolves depends on the content's `scope`.
+   * Under `strict`, which every notification template uses, write `{{data.name}}`,
+   * `{{profile.email}}`, `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`,
+   * because a bare `{{name}}` renders as an empty string. Under `default`, which
+   * inline `message.content` and tenant templates use when `scope` is left out,
+   * `{{name}}` reads the send's `data` and `{{data.name}}` renders as an empty
+   * string. Block helpers such as `{{#if ...}}` and partials work under both, which
+   * is how to make the title conditional.
    */
   title?: string | null;
 }
@@ -678,7 +702,14 @@ export namespace ElementalNodeNonChannel {
  */
 export interface ElementalQuoteNode extends ElementalBaseNode {
   /**
-   * The text value of the quote.
+   * The text value of the quote. Supports Handlebars. How a variable resolves
+   * depends on the content's `scope`. Under `strict`, which every notification
+   * template uses, write `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or
+   * `{{$.item.name}}` inside a `loop`, because a bare `{{name}}` renders as an empty
+   * string. Under `default`, which inline `message.content` and tenant templates use
+   * when `scope` is left out, `{{name}}` reads the send's `data` and `{{data.name}}`
+   * renders as an empty string. Block helpers such as `{{#if ...}}` and partials
+   * work under both.
    */
   content: string;
 
@@ -747,7 +778,14 @@ export interface ElementalTextContent {
   color?: string;
 
   /**
-   * The run's text. Required for `string` and `link`.
+   * The run's text. Required for `string` and `link`. Supports Handlebars. How a
+   * variable resolves depends on the content's `scope`. Under `strict`, which every
+   * notification template uses, write `{{data.name}}`, `{{profile.email}}`,
+   * `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare
+   * `{{name}}` renders as an empty string. Under `default`, which inline
+   * `message.content` and tenant templates use when `scope` is left out, `{{name}}`
+   * reads the send's `data` and `{{data.name}}` renders as an empty string. Block
+   * helpers such as `{{#if ...}}` and partials work under both.
    */
   content?: string;
 
@@ -767,7 +805,8 @@ export interface ElementalTextContent {
   highlight?: string;
 
   /**
-   * The URL a `link` (required) or an `img` opens.
+   * The URL a `link` (required) or an `img` opens. Supports Handlebars, resolved the
+   * same way as `content`.
    */
   href?: string;
 
@@ -814,7 +853,14 @@ export interface ElementalTextNode extends ElementalBaseNode {
 
   /**
    * The text content displayed in the notification. Either this field must be
-   * specified, or the elements field
+   * specified, or the elements field. Supports Handlebars. How a variable resolves
+   * depends on the content's `scope`. Under `strict`, which every notification
+   * template uses, write `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or
+   * `{{$.item.name}}` inside a `loop`, because a bare `{{name}}` renders as an empty
+   * string. Under `default`, which inline `message.content` and tenant templates use
+   * when `scope` is left out, `{{name}}` reads the send's `data` and `{{data.name}}`
+   * renders as an empty string. Block helpers such as `{{#if ...}}` and partials
+   * work under both.
    */
   content?: string;
 
@@ -964,7 +1010,8 @@ export namespace Locales {
    * One element's content for one locale. Set the fields of the element being
    * localized: `content` for text, quote and html, `title` for meta, `href` and
    * `src` for action and image, and `elements` or `raw` for channel, list and
-   * list-item.
+   * list-item. Handlebars in these overrides resolves the same way as in the
+   * underlying field, following the content's `scope`.
    */
   export interface item {
     content?: string | null;
