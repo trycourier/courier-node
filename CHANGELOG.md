@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.6.2](https://github.com/trycourier/courier-node/compare/v10.6.1...v10.6.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **api:** document the 409 when another save changed the draft [C-23367] ([#370](https://github.com/trycourier/courier-node/issues/370)) ([d8bb0c3](https://github.com/trycourier/courier-node/commit/d8bb0c39125bc9824de07abf49ad744c18f590c1))
+
 ## [10.6.1](https://github.com/trycourier/courier-node/compare/v10.6.0...v10.6.1) (2026-12-11)
 
 
