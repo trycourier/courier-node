@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.6.4](https://github.com/trycourier/courier-node/compare/v10.6.3...v10.6.4) (2026-12-28)
+
+
+### Chores
+
+* **deps:** security audit fixes ([#374](https://github.com/trycourier/courier-node/issues/374)) ([4f19d83](https://github.com/trycourier/courier-node/commit/4f19d8369197bc81f81f6993dd52f9fb7d94d8c4))
+
 ## [10.6.3](https://github.com/trycourier/courier-node/compare/v10.6.2...v10.6.3) (2026-12-15)
 
 
