@@ -24,9 +24,9 @@ describe('resource providers', () => {
   test.skip('create: required and optional params', async () => {
     const response = await client.providers.create({
       provider: 'sendgrid',
-      alias: 'alias',
+      alias: 'sendgrid-marketing',
       settings: { api_key: 'bar' },
-      title: 'Production SendGrid',
+      title: 'title',
       'Idempotency-Key': 'order-ORD-456-user-123',
       'x-idempotency-expiration': '604800',
     });
@@ -60,9 +60,9 @@ describe('resource providers', () => {
   test.skip('update: required and optional params', async () => {
     const response = await client.providers.update('id', {
       provider: 'sendgrid',
-      alias: 'alias',
+      alias: 'sendgrid-marketing',
       settings: { api_key: 'bar' },
-      title: 'Production SendGrid',
+      title: 'title',
     });
   });
 
@@ -102,7 +102,7 @@ describe('resource providers', () => {
   test.skip('patch: only required params', async () => {
     const responsePromise = client.providers.patch('id', {
       patch: [
-        { op: 'replace', path: '/title' },
+        { op: 'replace', path: '/alias' },
         { op: 'replace', path: '/settings/api_key' },
       ],
     });
@@ -121,9 +121,9 @@ describe('resource providers', () => {
       patch: [
         {
           op: 'replace',
-          path: '/title',
+          path: '/alias',
           from: 'from',
-          value: 'Production SendGrid',
+          value: 'sendgrid-marketing',
         },
         {
           op: 'replace',

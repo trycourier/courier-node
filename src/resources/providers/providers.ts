@@ -23,8 +23,8 @@ export class Providers extends APIResource {
    * ```ts
    * const provider = await client.providers.create({
    *   provider: 'sendgrid',
+   *   alias: 'sendgrid-marketing',
    *   settings: { api_key: 'SG.xxxxxxxx' },
-   *   title: 'Production SendGrid',
    * });
    * ```
    */
@@ -51,7 +51,7 @@ export class Providers extends APIResource {
 
   /**
    * Returns one configured provider by id, including its channel, provider key,
-   * alias, title, and current settings.
+   * alias, and current settings.
    *
    * @example
    * ```ts
@@ -70,8 +70,8 @@ export class Providers extends APIResource {
    * ```ts
    * const provider = await client.providers.update('id', {
    *   provider: 'sendgrid',
+   *   alias: 'sendgrid-marketing',
    *   settings: { api_key: 'SG.xxxxxxxx' },
-   *   title: 'Production SendGrid',
    * });
    * ```
    */
@@ -118,8 +118,8 @@ export class Providers extends APIResource {
   /**
    * Applies JSON Patch (RFC 6902) operations to a provider configuration and keeps
    * every field the operations don't touch. Paths address the provider as it is
-   * returned: /title, /alias and /settings/<key>. The operations apply in order, and
-   * if one fails, nothing is saved.
+   * returned: /alias and /settings/<key>. The operations apply in order, and if one
+   * fails, nothing is saved.
    *
    * @example
    * ```ts
@@ -127,8 +127,8 @@ export class Providers extends APIResource {
    *   patch: [
    *     {
    *       op: 'replace',
-   *       path: '/title',
-   *       value: 'Production SendGrid',
+   *       path: '/alias',
+   *       value: 'sendgrid-marketing',
    *     },
    *     {
    *       op: 'replace',
@@ -349,11 +349,11 @@ export interface ProviderListParams {
 export interface ProviderPatchParams {
   /**
    * Operations to apply, in order. Paths address the provider as it is returned:
-   * `/title`, `/alias`, `/provider`, and `/settings/<key>` with the snake_case
-   * setting keys, including nested paths such as `/settings/rate_limit/rate`. If any
-   * operation fails, for example a `test`, nothing is saved and the request returns
-   * a 400. The result can't change `provider`, remove `title`, or add other
-   * top-level fields. Removing `/alias` clears it.
+   * `/alias`, `/provider`, and `/settings/<key>` with the snake_case setting keys,
+   * including nested paths such as `/settings/rate_limit/rate`. If any operation
+   * fails, for example a `test`, nothing is saved and the request returns a 400. The
+   * result can't change `provider` or add other top-level fields. Removing `/alias`
+   * clears it.
    */
   patch: Array<ProviderPatchParams.Patch>;
 }
