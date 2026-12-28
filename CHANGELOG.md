@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.6.5](https://github.com/trycourier/courier-node/compare/v10.6.4...v10.6.5) (2026-12-28)
+
+
+### Documentation
+
+* **api:** remove the provider title from the API reference ([#376](https://github.com/trycourier/courier-node/issues/376)) ([794fb94](https://github.com/trycourier/courier-node/commit/794fb94186863b17b6c02def438a434264cabd04))
+
 ## [10.6.4](https://github.com/trycourier/courier-node/compare/v10.6.3...v10.6.4) (2026-12-28)
 
 
